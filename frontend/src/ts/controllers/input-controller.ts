@@ -506,6 +506,18 @@ function handleChar(
 
   if (char !== "\n" && char !== "\t" && /\s/.test(char)) {
     if (nospace) return;
+    if (Config.mode === "onerandom") {
+      const word = TestWords.words.getCurrent();
+      const input = TestInput.input.current;
+      // A comma inside a OneRandom word is not a word boundary.
+      if (
+        input.endsWith(",") &&
+        input.length < word.length &&
+        word.startsWith(input)
+      ) {
+        return;
+      }
+    }
     void handleSpace();
 
     //insert space for expert and master or strict space,
